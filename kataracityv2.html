@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كتارا ستي | Katara City</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to bottom, #0e0e0e, #1a1a1a);
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #1a1a1a;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 20px #c9a065;
+    }
+
+    header img {
+      width: 220px;
+      animation: pulse 2s infinite;
+    }
+
+    .banner {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      display: block;
+      margin: 10px auto 40px auto;
+      box-shadow: 0 0 20px #d4af37;
+      border-radius: 15px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .container {
+      padding: 40px 20px;
+      max-width: 1100px;
+      margin: auto;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      color: #d4af37;
+      text-shadow: 0 0 10px #fff;
+      animation: fadeInText 2s ease forwards;
+    }
+
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      margin-bottom: 50px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #c9a065;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #3a3a3a inset;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .section:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px #d4af37;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 5px 0;
+      color: #f0f0f0;
+      transition: transform 0.3s;
+    }
+
+    li:hover {
+      transform: translateX(10px);
+    }
+
+    li::before {
+      content: "✨ ";
+      color: #c9a065;
+    }
+
+    .owners {
+      text-align: center;
+      margin: 40px 0;
+      background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #d4af37;
+      animation: glow 2s infinite alternate;
+      border: 2px solid #d4af37;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #d4af37 inset; }
+      to { box-shadow: 0 0 30px #d4af37 inset; }
+    }
+
+    .owners h2 {
+      font-size: 32px;
+      color: #fff;
+      text-shadow: 0 0 10px #d4af37;
+      animation: pulse 3s infinite;
+    }
+
+    .owners ul li {
+      font-size: 20px;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    .discord-button, .tiktok-button {
+      display: block;
+      width: fit-content;
+      margin: 30px auto;
+      padding: 12px 25px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(45deg, #d4af37, #8c7b50);
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 0 15px #d4af37;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeInText 1s ease-in;
+    }
+
+    .discord-button:hover, .tiktok-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #999;
+    }
+
+    /* قسم كيف تدخل السيرفر */
+    .server-image-container {
+      position: relative;
+      max-width: 100%;
+      margin: 30px auto 10px auto;
+      box-shadow: 0 0 30px #d4af37;
+      border-radius: 15px;
+      overflow: hidden;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .server-image-container img {
+      width: 100%;
+      display: block;
+      border-radius: 15px;
+    }
+
+    .server-image-text {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.6);
+      color: #d4af37;
+      font-size: 28px;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 12px;
+      text-shadow: 0 0 10px #fff;
+      user-select: none;
+      animation: pulse 3s infinite;
+    }
+
+    /* نص الخطوات */
+    .howto-text {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #f0e6c8;
+      line-height: 1.6;
+      background: rgba(212, 175, 55, 0.15);
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #d4af37 inset;
+      text-align: right;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    /* اللوقو الكبير فوق كيف تدخل السيرفر */
+    .large-logo-container {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .large-logo-container img {
+      width: 160px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #d4af37;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://media.discordapp.net/attachments/1394667055017365575/1401488240980262965/6DuHa9x.png?ex=68907523&is=688f23a3&hm=1e11e2c6feb29ce6e78480a4eaa3c1c89c62f30ef69212f00eb1866add228707&=&format=webp&quality=lossless" alt="Katara City Logo" />
+  </header>
+
+  <img class="banner" src="https://cdn.discordapp.com/banners/1278631118068777076/628929564cee9e1a6a35d7f84a86c709.webp?size=1024" alt="Katara Banner" />
+
+  <div class="container">
+    <h1>كتارا ستي | Katara City - فايف إم قطر</h1>
+    <p>مرحبًا بك في عاصمة الواقعية والاحتراف في عالم RP. كتارا ستي هو سيرفر فايف إم قطري يقدم تجربة لعب فريدة تمزج بين الطابع القطري والتقنية الحديثة.</p>
+
+    <a href="https://discord.gg/ka1" class="discord-button" target="_blank">🎮 ادخل سيرفر الدسكورد</a>
+    <a href="https://www.tiktok.com/@katara.city" class="tiktok-button" target="_blank">🎥 TikTok الرسمي</a>
+
+    <div class="section">
+      <h2>الوظائف العسكرية والرسمية</h2>
+      <ul>
+        <li>منسوبي الخويا </li>
+        <li>منسوبي الحرس الأميرية</li>
+        <li>! يوجد دورات عسكريه</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>العصابات المنظمة</h2>
+      <ul>
+        <li>𝐆𝐫𝐚𝐯𝐢𝐱</li>
+        <li>𝐗𝐚𝐥𝐚𝐫𝐚</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>الوظائف الإدارية</h2>
+      <ul>
+        <li>ادمن لمساعدة المواطنين</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>أنواع الكراجات</h2>
+      <ul>
+        <li>كراج مواطن</li>
+        <li>كراج ضرب</li>
+        <li>كراج شل</li>
+        <li>كراج نيترو (يتطلب بوست للسيرفر)</li>
+        <li>كراج VIP</li>
+        <li>كراج VVIP</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>الحزم المتوفرة</h2>
+      <ul>
+        <li>VVIP</li>
+        <li>VIP</li>
+        <li>𝐅𝐨𝐫𝐭𝐧𝐢𝐭𝐞، 𝐁𝐚𝐭𝐌𝐚𝐧، 𝐒𝐮𝐩𝐞𝐫𝐌𝐚𝐧</li>
+        <li>𝐂𝐚𝐭𝐖𝐨𝐦𝐞𝐧، 𝐉𝐨𝐤𝐞𝐫، 𝐓𝐡𝐞𝐅𝐥𝐚𝐬𝐡</li>
+        <li>𝐇𝐮𝐥𝐤، 𝐒𝐥𝐞𝐧𝐝𝐞𝐫𝐌𝐚𝐧، 𝐇𝐢𝐭𝐌𝐚𝐧</li>
+        <li>𝐇𝐚𝐫𝐥𝐞𝐲 𝐐𝐮𝐢𝐧𝐧</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>القوائم والمنيو</h2>
+      <ul>
+        <li>🪽 منيو F2 – فعاليات، مسابقات، تحديات</li>
+        <li>👕 منيو ملابس – آلاف التصاميم</li>
+        <li>🚙 منيو سيارات – جميع الفئات</li>
+      </ul>
+    </div>
+
+    <div class="owners">
+      <h2>🔱 الاونريه  (Owners)</h2>
+      <ul>
+        <li>1 - الكواري</li>
+        <li>2 - العنزي</li>
+        <li>3 - العطية</li>
+      </ul>
+    </div>
+
+    <!-- قسم كيف تدخل السيرفر بعد الاونريه -->
+    <div class="section">
+      <h2>🕹️ كيف تدخل سيرفر كتارا ستي</h2>
+
+      <!-- اللوقو الكبير الثابت -->
+      <div class="large-logo-container">
+        <img src="https://media.discordapp.net/attachments/1394667055017365575/1401488240980262965/6DuHa9x.png?ex=68907523&is=688f23a3&hm=1e11e2c6feb29ce6e78480a4eaa3c1c89c62f30ef69212f00eb1866add228707&=&format=webp&quality=lossless" alt="Katara City Large Logo" />
+      </div>
+
+      <div class="server-image-container">
+        <img src="https://media.discordapp.net/attachments/1394667055017365575/1401482815207641250/oAqZasZ.png?ex=68907015&is=688f1e95&hm=b28900893eb961340028ef295de5aa5c92bb7be17f4ffdd8ea9c96975c5bedc8&=&format=webp&quality=lossless&width=1585&height=865" alt="صورة سيرفر كتارا في فايف إم" />
+        <div class="server-image-text">كتارا ستي - سيرفر فايف إم القطري</div>
+      </div>
+      <div class="howto-text">
+        الخطوات: <br />
+        1 - افتح لعبة فايف إم. <br />
+        2 - اذهب إلى قائمة Supporters. <br />
+        3 - ابحث عن اسم السيرفر "Katara City". <br />
+        4 - اضغط عليه وسيظهر لك السيرفر للانضمام.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Katara City RP - All Rights Reserved
+  </footer>
+</body>
+</html>
